@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#090d16" />
+  <text x="32" y="31" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="21" letter-spacing="-0.5">
+    <tspan fill="#f8fafc">ar</tspan><tspan fill="#00f2fe">.zy</tspan>
+  </text>
+  
+  <path d="M9 45 C22 49, 43 47, 55 37 L51 46 C40 52, 21 52, 9 45 Z" fill="#00f2fe" />
+</svg>

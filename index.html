@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arva-zyutta | Front End Dev</title>
+    <link rel="icon" type="image/svg+xml" href="wallpaper/gemini-svg%20(1).svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="http  s://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="theme-cyber">
+    <!-- Interactive Boot Screen Overlay (No Password, 3s Progress + Kaomoji) -->
+    <div id="bootScreen" class="boot-screen" role="dialog" aria-label="Zyutta OS Boot Screen">
+        <div id="bootWallpaperLayer" class="boot-wallpaper-layer"></div>
+        <div class="boot-wallpaper-overlay"></div>
+        <div class="boot-panel">
+            <div class="boot-avatar-wrap">
+                <img src="saya.jpeg" alt="Arvarizzy" class="boot-avatar">
+            </div>
+            <p class="boot-user-name">Arvarizzy</p>
+            <h1 class="boot-title">Zyutta OS</h1>
+
+            <button type="button" id="btnBootStart" class="boot-power-btn" title="Start Zyutta OS" aria-label="Start Zyutta OS">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
+                    <line x1="12" y1="2" x2="12" y2="12" />
+                </svg>
+            </button>
+
+            <div id="bootProgressWrap" class="boot-progress-wrap" style="display: none;">
+                <div class="boot-progress-header">
+                    <span class="boot-progress-label">INITIALIZING SYSTEM</span>
+                    <span id="bootPercent" class="boot-percent">0%</span>
+                </div>
+                <div class="boot-progress-track">
+                    <div id="bootProgressBar" class="boot-progress-fill"></div>
+                </div>
+                <div id="bootLogBox" class="boot-log-box" aria-live="polite"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop Environment -->
+    <div id="desktop" class="desktop">
+        <!-- Ambient Background Lighting & Grid -->
+        <div class="wallpaper-bg" id="desktopWallpaperBg">
+            <div class="wallpaper-overlay"></div>
+            <div class="grid-overlay"></div>
+            <div class="ambient-glow glow-1"></div>
+            <div class="ambient-glow glow-2"></div>
+        </div>
+
+        <!-- Desktop Icons (Left Side) -->
+        <aside class="desktop-icons" id="desktopIcons" aria-label="Desktop Applications">
+            <!-- About.me -->
+            <div class="desktop-icon" data-appid="about" tabindex="0" role="button" aria-label="Buka About.me">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 48 48" class="app-svg">
+                        <defs>
+                            <linearGradient id="grad-about" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00f2fe" />
+                                <stop offset="100%" stop-color="#4facfe" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="6" y="6" width="36" height="36" rx="10" fill="url(#grad-about)" opacity="0.15" />
+                        <rect x="6" y="6" width="36" height="36" rx="10" stroke="url(#grad-about)" stroke-width="2"
+                            fill="none" />
+                        <circle cx="24" cy="20" r="7" fill="url(#grad-about)" />
+                        <path d="M12 36c0-6 5.5-9 12-9s12 3 12 9" stroke="url(#grad-about)" stroke-width="2.5"
+                            stroke-linecap="round" fill="none" />
+                    </svg>
+                </div>
+                <span class="icon-label">About.me</span>
+            </div>
+
+            <!-- Projects.dir -->
+            <div class="desktop-icon" data-appid="projects" tabindex="0" role="button" aria-label="Buka Projects.dir">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 48 48" class="app-svg">
+                        <defs>
+                            <linearGradient id="grad-proj" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ff9a9e" />
+                                <stop offset="100%" stop-color="#fecfef" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="6" y="6" width="36" height="36" rx="10" fill="#f59e0b" opacity="0.15" />
+                        <rect x="6" y="6" width="36" height="36" rx="10" stroke="#f59e0b" stroke-width="2"
+                            fill="none" />
+                        <path d="M12 16h8l3 4h13a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V18a2 2 0 0 1 2-2z"
+                            fill="#f59e0b" opacity="0.8" />
+                        <path d="M10 22h28" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
+                    </svg>
+                </div>
+                <span class="icon-label">Projects.dir</span>
+            </div>
+
+            <!-- Terminal.sh -->
+            <div class="desktop-icon" data-appid="terminal" tabindex="0" role="button" aria-label="Buka Terminal.sh">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 48 48" class="app-svg">
+                        <defs>
+                            <linearGradient id="grad-term" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#10b981" />
+                                <stop offset="100%" stop-color="#059669" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="6" y="6" width="36" height="36" rx="10" fill="#10b981" opacity="0.15" />
+                        <rect x="6" y="6" width="36" height="36" rx="10" stroke="#10b981" stroke-width="2"
+                            fill="none" />
+                        <path d="M15 18l6 6-6 6" stroke="#10b981" stroke-width="3" stroke-linecap="round"
+                            stroke-linejoin="round" fill="none" />
+                        <line x1="24" y1="30" x2="33" y2="30" stroke="#10b981" stroke-width="3"
+                            stroke-linecap="round" />
+                    </svg>
+                </div>
+                <span class="icon-label">Terminal.sh</span>
+            </div>
+
+            <!-- GeoDash.game -->
+            <div class="desktop-icon" data-appid="game" tabindex="0" role="button" aria-label="Buka GeoDash.game">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 48 48" class="app-svg">
+                        <defs>
+                            <linearGradient id="grad-game" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#06b6d4" />
+                                <stop offset="100%" stop-color="#3b82f6" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="6" y="6" width="36" height="36" rx="10" fill="#06b6d4" opacity="0.15" />
+                        <rect x="6" y="6" width="36" height="36" rx="10" stroke="#06b6d4" stroke-width="2"
+                            fill="none" />
+                        <rect x="15" y="15" width="18" height="18" rx="3" fill="#06b6d4" />
+                        <rect x="19" y="19" width="4" height="4" fill="#ffffff" />
+                        <rect x="25" y="19" width="4" height="4" fill="#ffffff" />
+                        <path d="M19 27h10" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <span class="icon-label">Square Run.game</span>
+            </div>
+
+            <!-- Contact.exe -->
+            <div class="desktop-icon" data-appid="contact" tabindex="0" role="button" aria-label="Buka Contact.exe">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 48 48" class="app-svg">
+                        <defs>
+                            <linearGradient id="grad-contact" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#38bdf8" />
+                                <stop offset="100%" stop-color="#2563eb" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="6" y="6" width="36" height="36" rx="10" fill="url(#grad-contact)" opacity="0.15" />
+                        <rect x="6" y="6" width="36" height="36" rx="10" stroke="url(#grad-contact)" stroke-width="2"
+                            fill="none" />
+                        <path d="M12 16h24a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V18a2 2 0 0 1 2-2z"
+                            stroke="#38bdf8" stroke-width="2" fill="none" />
+                        <path d="M10 18l14 10 14-10" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" fill="none" />
+                    </svg>
+                </div>
+                <span class="icon-label">Contact.exe</span>
+            </div>
+
+            <!-- Settings.sys -->
+            <div class="desktop-icon" data-appid="settings" tabindex="0" role="button" aria-label="Buka Settings.sys">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 48 48" class="app-svg">
+                        <rect x="6" y="6" width="36" height="36" rx="10" fill="#64748b" opacity="0.15" />
+                        <rect x="6" y="6" width="36" height="36" rx="10" stroke="#94a3b8" stroke-width="2"
+                            fill="none" />
+                        <circle cx="24" cy="24" r="5" stroke="#94a3b8" stroke-width="2.5" fill="none" />
+                        <path
+                            d="M24 12v3M24 33v3M12 24h3M33 24h3M15.5 15.5l2.2 2.2M30.3 30.3l2.2 2.2M15.5 32.5l2.2-2.2M30.3 17.7l2.2-2.2"
+                            stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <span class="icon-label">Settings.sys</span>
+            </div>
+        </aside>
+
+        <!-- Desktop Center Watermark / Quick Stats Widget -->
+        <div class="desktop-widget" id="desktopWidget">
+            <div class="widget-clock" id="widgetClock">00:00:00</div>
+            <div class="widget-date" id="widgetDate">Loading date...</div>
+            <div class="widget-status">
+                <span class="status-indicator"></span>
+                <span class="status-text">Zyutta OS v2.4 • System Active</span>
+            </div>
+            <div class="widget-hint">Double-click atau klik ikon di kiri untuk membuka aplikasi</div>
+        </div>
+
+        <!-- Windows Container -->
+        <main id="windowsContainer" class="windows-container" aria-label="Active Windows Area">
+
+            <!-- ============================================== -->
+            <!-- WINDOW 1: About.me                             -->
+            <!-- ============================================== -->
+            <section class="window" id="win-about" data-appid="about"
+                style="width: 760px; height: 560px; top: 60px; left: 160px;">
+                <header class="window-header">
+                    <div class="window-title">
+                        <svg class="win-title-icon" viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4z" />
+                        </svg>
+                        <span>About.me — Profile & Bio</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="win-btn win-min" title="Minimize" aria-label="Minimize">
+                            <svg viewBox="0 0 12 12">
+                                <line x1="2" y1="6" x2="10" y2="6" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                        <button class="win-btn win-max" title="Maximize" aria-label="Maximize">
+                            <svg viewBox="0 0 12 12">
+                                <rect x="2" y="2" width="8" height="8" stroke="currentColor" stroke-width="1.6"
+                                    fill="none" rx="1.5" />
+                            </svg>
+                        </button>
+                        <button class="win-btn win-close" title="Close" aria-label="Close">
+                            <svg viewBox="0 0 12 12">
+                                <line x1="2" y1="2" x2="10" y2="10" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                                <line x1="10" y1="2" x2="2" y2="10" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </header>
+                <div class="window-body custom-scroll">
+                    <div class="profile-container">
+                        <!-- Header Profile Card -->
+                        <div class="profile-hero">
+                            <div class="avatar-wrapper">
+                                <div class="avatar-ring"></div>
+                                <div class="avatar-img">
+                                    <!-- Taruh gambar profil saya di bawah ini -->
+                                    <img src="saya.jpeg" alt="Arvarizzy Chandrawinata">
+                                </div>
+                                <span class="online-badge" title="Status: Available for work"></span>
+                            </div>
+                            <div class="profile-info">
+                                <div class="badge-row">
+                                    <span class="role-pill">Web Developer & Creative Coder</span>
+                                    <span class="availability-pill">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
+                                            viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="8" />
+                                        </svg>
+                                        <span>Open to Opportunities</span>
+                                    </span>
+                                </div>
+                                <h1 class="profile-name">Arvarizzy Chandrawinata</h1>
+                                <p class="profile-tagline">Building clean, scalable web experiences & modern interactive
+                                    user interfaces.</p>
+                                <div class="profile-meta"
+                                    style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+                                    <span style="display: inline-flex; align-items: center; gap: 6px;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                                            <circle cx="12" cy="10" r="3" />
+                                        </svg>
+                                        Indonesia
+                                    </span>
+
+                                    <span style="display: inline-flex; align-items: center; gap: 6px;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                                        </svg>
+                                        Web &amp; Software Engineering
+                                    </span>
+
+                                    <span style="display: inline-flex; align-items: center; gap: 6px;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                                            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+                                            <line x1="6" x2="6" y1="2" y2="4" />
+                                            <line x1="10" x2="10" y1="2" y2="4" />
+                                            <line x1="14" x2="14" y1="2" y2="4" />
+                                        </svg>
+                                        Clean Code Enthusiast
+                                    </span>
+                                </div>
+                                <div class="profile-header-links">
+                                    <a href="https://github.com/arvabizzy" target="_blank" rel="noopener noreferrer"
+                                        class="profile-github-badge">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+                                            viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path
+                                                d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                                        </svg>
+                                        <span>github.com/arvabizzy</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bio Description -->
+                        <div class="profile-section">
+                            <h3 class="section-title">About Me</h3>
+                            <p class="bio-paragraph">
+                                Halo! Saya seorang developer yang antusias mengembangkan aplikasi web modern yang cepat,
+                                elegan, dan fungsional. Berfokus pada arsitektur kode yang terstruktur, integrasi
+                                backend yang solid, serta antarmuka visual yang intuitif dan responsif di berbagai
+                                perangkat.
+                            </p>
+                        </div>
+
+                        <!-- Tech Stack & Skills Section (Updated) -->
+                        <div class="profile-section">
+                            <h3 class="section-title">My Skills & Tech Stack</h3>
+
+                            <!-- Category 1: Languages -->
+                            <div class="skills-category-group">
+                                <div class="skills-category-title">Languages</div>
+                                <div class="tech-grid">
+                                    <div class="tech-badge"><span class="tech-dot"
+                                            style="background:#e34f26"></span>HTML</div>
+                                    <div class="tech-badge"><span class="tech-dot" style="background:#1572b6"></span>CSS
+                                    </div>
+                                    <div class="tech-badge"><span class="tech-dot"
+                                            style="background:#f7df1e"></span>JavaScript</div>
+                                    <div class="tech-badge"><span class="tech-dot"
+                                            style="background:#ed8b00"></span>Java</div>
+                                </div>
+                            </div>
+
+                            <!-- Category 2: Frameworks & Runtime -->
+                            <div class="skills-category-group">
+                                <div class="skills-category-title">Frameworks &amp; Runtime</div>
+                                <div class="tech-grid">
+                                    <div class="tech-badge"><span class="tech-dot"
+                                            style="background:#ff2d20"></span>Laravel</div>
+                                    <div class="tech-badge"><span class="tech-dot"
+                                            style="background:#7952b3"></span>Bootstrap</div>
+                                    <div class="tech-badge"><span class="tech-dot"
+                                            style="background:#ffffff"></span>Next.js</div>
+                                    <div class="tech-badge"><span class="tech-dot"
+                                            style="background:#68a063"></span>Node.js</div>
+                                </div>
+                            </div>
+
+                            <!-- Category 3: Tools & Design -->
+                            <div class="skills-category-group">
+                                <div class="skills-category-title">Tools &amp; Design</div>
+                                <div class="tech-grid">
+                                    <div class="tech-badge"><span class="tech-dot"
+                                            style="background:#00c4cc"></span>Canva</div>
+                                    <div class="tech-badge"><span class="tech-dot"
+                                            style="background:#f05032"></span>GitHub</div>
+                                    <div class="tech-badge"><span class="tech-dot"
+                                            style="background:#007acc"></span>VSCode</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Experience Highlights -->
+                        <div class="profile-section">
+                            <h3 class="section-title">Core Principles</h3>
+                            <div class="highlights-grid">
+                                <div class="highlight-card">
+                                    <div class="hl-icon"
+                                        style="display: inline-flex; align-items: center; justify-content: center;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                                        </svg>
+                                    </div>
+                                    <h4>Performance First</h4>
+                                    <p>Kode yang optimal, struktur rapi, dan waktu muat halaman yang secepat kilat.</p>
+                                </div>
+                                <div class="highlight-card">
+                                    <div class="hl-icon"
+                                        style="display: inline-flex; align-items: center; justify-content: center;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path
+                                                d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                                        </svg>
+                                    </div>
+                                    <h4>Maintainable Code</h4>
+                                    <p>Standar penulisan modular yang mudah dipahami, dirawat, dan dikembangkan.</p>
+                                </div>
+                                <div class="highlight-card">
+                                    <div class="hl-icon"
+                                        style="display: inline-flex; align-items: center; justify-content: center;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                                            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                                            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                                            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                                            <path
+                                                d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+                                        </svg>
+                                    </div>
+                                    <h4>Modern Aesthetics</h4>
+                                    <p>Harmoni visual bernuansa OS modern, glassmorphism halus, dan tipografi presisi.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Links with SVG Icons Only -->
+                        <div class="profile-footer">
+                            <a href="https://github.com/arvabizzy" target="_blank" rel="noopener noreferrer"
+                                class="social-btn github">
+                                <svg viewBox="0 0 24 24">
+                                    <path fill="currentColor"
+                                        d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                                </svg>
+                                <span>GitHub</span>
+                            </a>
+                            <a href="https://instagram.com/arzz_krz" target="_blank" rel="noopener noreferrer"
+                                class="social-btn instagram">
+                                <svg viewBox="0 0 24 24">
+                                    <path fill="currentColor"
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+                                </svg>
+                                <span>@arzz_krz</span>
+                            </a>
+                            <button class="social-btn primary" id="btnOpenContactFromAbout">
+                                <svg viewBox="0 0 24 24">
+                                    <path fill="currentColor"
+                                        d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                                </svg>
+                                <span>Kirim Pesan (Contact.exe)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================== -->
+            <!-- WINDOW 2: Projects.dir                         -->
+            <!-- ============================================== -->
+            <section class="window" id="win-projects" data-appid="projects"
+                style="width: 860px; height: 570px; top: 90px; left: 220px;">
+                <header class="window-header">
+                    <div class="window-title">
+                        <svg class="win-title-icon" viewBox="0 0 24 24">
+                            <path fill="#f59e0b"
+                                d="M10 4H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z" />
+                        </svg>
+                        <span>Projects.dir — File Explorer</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="win-btn win-min" title="Minimize" aria-label="Minimize">
+                            <svg viewBox="0 0 12 12">
+                                <line x1="2" y1="6" x2="10" y2="6" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                        <button class="win-btn win-max" title="Maximize" aria-label="Maximize">
+                            <svg viewBox="0 0 12 12">
+                                <rect x="2" y="2" width="8" height="8" stroke="currentColor" stroke-width="1.6"
+                                    fill="none" rx="1.5" />
+                            </svg>
+                        </button>
+                        <button class="win-btn win-close" title="Close" aria-label="Close">
+                            <svg viewBox="0 0 12 12">
+                                <line x1="2" y1="2" x2="10" y2="10" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                                <line x1="10" y1="2" x2="2" y2="10" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Explorer Navigation / Breadcrumb Toolbar -->
+                <div class="explorer-toolbar">
+                    <div class="explorer-nav-buttons">
+                        <button class="nav-arrow" title="Back" disabled>‹</button>
+                        <button class="nav-arrow" title="Forward" disabled>›</button>
+                    </div>
+                    <div class="explorer-breadcrumb">
+                        <span class="crumb-root">C:</span>
+                        <span class="crumb-separator">\</span>
+                        <span>Users</span>
+                        <span class="crumb-separator">\</span>
+                        <span>Arva</span>
+                        <span class="crumb-separator">\</span>
+                        <span class="crumb-current" id="crumbCurrentCategory">All Projects</span>
+                    </div>
+                    <div class="explorer-search">
+                        <svg viewBox="0 0 24 24" class="search-icon">
+                            <path fill="currentColor"
+                                d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z" />
+                        </svg>
+                        <input type="text" id="projectSearchInput" placeholder="Cari proyek atau teknologi..."
+                            aria-label="Cari proyek">
+                    </div>
+                </div>
+
+                <div class="explorer-layout">
+                    <!-- Main List of Horizontal Project Cards -->
+                    <div class="explorer-content custom-scroll" id="projectsGrid">
+                        <!-- Project cards will be rendered dynamically by script.js -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================== -->
+            <!-- WINDOW 3: Terminal.sh                          -->
+            <!-- ============================================== -->
+            <section class="window" id="win-terminal" data-appid="terminal"
+                style="width: 700px; height: 460px; top: 110px; left: 280px;">
+                <header class="window-header">
+                    <div class="window-title">
+                        <svg class="win-title-icon" viewBox="0 0 24 24">
+                            <path fill="#10b981"
+                                d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H4V8h16v10z" />
+                        </svg>
+                        <span>Terminal.sh — bash (visitor@retro-os)</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="win-btn win-min" title="Minimize" aria-label="Minimize">
+                            <svg viewBox="0 0 12 12">
+                                <line x1="2" y1="6" x2="10" y2="6" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                        <button class="win-btn win-max" title="Maximize" aria-label="Maximize">
+                            <svg viewBox="0 0 12 12">
+                                <rect x="2" y="2" width="8" height="8" stroke="currentColor" stroke-width="1.6"
+                                    fill="none" rx="1.5" />
+                            </svg>
+                        </button>
+                        <button class="win-btn win-close" title="Close" aria-label="Close">
+                            <svg viewBox="0 0 12 12">
+                                <line x1="2" y1="2" x2="10" y2="10" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                                <line x1="10" y1="2" x2="2" y2="10" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </header>
+                <div class="window-body terminal-body custom-scroll" id="terminalBody">
+                    <div class="terminal-output" id="terminalOutput">
+                        <div class="term-line term-banner">
+                            <pre class="ascii-art">
+ ____                  _    _          ____   _____
+/_  /  _   _   _   _  | |_ | |_  __ _ / __ \ / ____|
+ / /_ | | | | | | | | | __|| __|/ _` | |  | | (___  
+/____|| |_| | | |_| | | |_ | |_| (_| | |__| |\___ \ 
+       \__, |  \__,_|  \__| \__|\__,_|\____/ |_____/
+       |___/                                        
+Interactive Web OS Terminal Environment v2.4
+              </pre>
+                        </div>
+                        <div class="term-line term-welcome">
+                            Ketik <span class="term-highlight">'help'</span> untuk melihat daftar perintah yang
+                            tersedia.
+                        </div>
+                    </div>
+                    <div class="terminal-input-row">
+                        <span class="term-prompt">visitor@retro-os:~$</span>
+                        <input type="text" id="terminalInput" class="term-input" autocomplete="off" spellcheck="false"
+                            autofocus aria-label="Terminal command input">
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================== -->
+            <!-- WINDOW 5: GeoDash.game                         -->
+            <!-- ============================================== -->
+            <section class="window" id="win-game" data-appid="game"
+                style="width: 720px; height: 510px; top: 100px; left: 240px;">
+                <header class="window-header">
+                    <div class="window-title">
+                        <svg class="win-title-icon" viewBox="0 0 24 24">
+                            <path fill="#06b6d4"
+                                d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2m-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+                        </svg>
+                        <span>GeoDash.game — Geometry Dash Arcade</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="win-btn win-min" title="Minimize" aria-label="Minimize">
+                            <svg viewBox="0 0 12 12">
+                                <line x1="2" y1="6" x2="10" y2="6" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                        <button class="win-btn win-max" title="Maximize" aria-label="Maximize">
+                            <svg viewBox="0 0 12 12">
+                                <rect x="2" y="2" width="8" height="8" stroke="currentColor" stroke-width="1.6"
+                                    fill="none" rx="1.5" />
+                            </svg>
+                        </button>
+                        <button class="win-btn win-close" title="Close" aria-label="Close">
+                            <svg viewBox="0 0 12 12">
+                                <line x1="2" y1="2" x2="10" y2="10" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                                <line x1="10" y1="2" x2="2" y2="10" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </header>
+                <div class="window-body game-body">
+                    <!-- Game Score Header Bar -->
+                    <div class="game-hud">
+                        <div class="hud-item">
+                            <span class="hud-label">DISTANCE</span>
+                            <span class="hud-value" id="gameScore">0m</span>
+                        </div>
+                        <div class="hud-item">
+                            <span class="hud-label">TIME</span>
+                            <span class="hud-value" id="gameTime">0.0s</span>
+                        </div>
+                        <div class="hud-item">
+                            <span class="hud-label">HIGH SCORE</span>
+                            <span class="hud-value highlight" id="gameHighScore">0m</span>
+                        </div>
+                        <div class="hud-item">
+                            <span class="hud-label">SPEED</span>
+                            <span class="hud-value" id="gameSpeed">1.0x</span>
+                        </div>
+                        <div class="hud-controls-hint">
+                            <kbd>SPACE</kbd> / <kbd>↑</kbd> / <kbd>CLICK</kbd> to Jump (Hold to Bunnyhop)
+                        </div>
+                    </div>
+
+                    <!-- Canvas Container -->
+                    <div class="canvas-wrapper" id="gameCanvasWrapper">
+                        <canvas id="geoDashCanvas" width="680" height="340"></canvas>
+
+                        <!-- Game Over Overlay -->
+                        <div class="game-overlay" id="gameOverOverlay" style="display: none;">
+                            <div class="overlay-card">
+                                <div class="game-over-title">CRASHED!</div>
+                                <p class="game-over-desc">Karakter kamu menabrak rintangan!</p>
+                                <div class="overlay-score-summary">
+                                    <div>Jarak Ditempuh: <strong id="overlayFinalScore">0m</strong></div>
+                                    <div>Waktu Bertahan: <strong id="overlayFinalTime">0.0s</strong></div>
+                                    <div>Rekor Tertinggi: <strong id="overlayHighScore">0m</strong></div>
+                                </div>
+                                <div class="overlay-actions">
+                                    <button class="game-btn primary" id="btnRestartGame">
+                                        <span>Main Lagi (Space)</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Start / Pause Hint Screen -->
+                        <div class="game-overlay" id="gameStartOverlay">
+                            <div class="overlay-card">
+                                <div class="game-start-title">GEODASH RUNNER</div>
+                                <p class="game-start-desc">Lompati duri segitiga dan balok rintangan. Dukung lompatan
+                                    beruntun dengan menahan tombol.</p>
+                                <button class="game-btn primary" id="btnStartGame">
+                                    <span>Mulai Petualangan</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================== -->
+            <!-- WINDOW 6: Contact.exe (Updated Contact Center) -->
+            <!-- ============================================== -->
+            <section class="window" id="win-contact" data-appid="contact"
+                style="width: 660px; height: 560px; top: 75px; left: 220px;">
+                <header class="window-header">
+                    <div class="window-title">
+                        <svg class="win-title-icon" viewBox="0 0 24 24">
+                            <path fill="#38bdf8"
+                                d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                        </svg>
+                        <span>Contact.exe — Hubungi Saya</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="win-btn win-min" title="Minimize" aria-label="Minimize">
+                            <svg viewBox="0 0 12 12">
+                                <line x1="2" y1="6" x2="10" y2="6" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                        <button class="win-btn win-max" title="Maximize" aria-label="Maximize">
+                            <svg viewBox="0 0 12 12">
+                                <rect x="2" y="2" width="8" height="8" stroke="currentColor" stroke-width="1.6"
+                                    fill="none" rx="1.5" />
+                            </svg>
+                        </button>
+                        <button class="win-btn win-close" title="Close" aria-label="Close">
+                            <svg viewBox="0 0 12 12">
+                                <line x1="2" y1="2" x2="10" y2="10" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                                <line x1="10" y1="2" x2="2" y2="10" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </header>
+                <div class="window-body custom-scroll">
+                    <div class="contact-container">
+                        <!-- Header Section -->
+                        <div class="contact-header">
+                            <h3 class="contact-title">Mari Terhubung &amp; Berkolaborasi</h3>
+                            <p class="contact-subtitle">Pilih saluran kontak langsung di bawah ini atau kirimkan pesan
+                                langsung melalui formulir.</p>
+                        </div>
+
+                        <!-- Direct Links Section (SVG Icons Only) -->
+                        <div class="direct-links-group">
+                            <!-- Gmail Direct Link (Gmail Web Compose) -->
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=arvarizzygg@gmail.com"
+                                target="_blank" rel="noopener noreferrer" class="direct-link-card gmail"
+                                title="Kirim email langsung via Gmail Web">
+                                <div class="dl-icon-wrap">
+                                    <svg viewBox="0 0 24 24" class="dl-svg">
+                                        <path fill="currentColor"
+                                            d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                                    </svg>
+                                </div>
+                                <div class="dl-info">
+                                    <span class="dl-label">Email / Gmail</span>
+                                    <span class="dl-value">arvarizzygg@gmail.com</span>
+                                </div>
+                                <div class="dl-action-arrow">
+                                    <svg viewBox="0 0 24 24">
+                                        <path fill="currentColor"
+                                            d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
+                                    </svg>
+                                </div>
+                            </a>
+
+                            <!-- Instagram Direct Link -->
+                            <a href="https://instagram.com/arzz_krz" target="_blank" rel="noopener noreferrer"
+                                class="direct-link-card instagram" title="Kunjungi profil Instagram">
+                                <div class="dl-icon-wrap">
+                                    <svg viewBox="0 0 24 24" class="dl-svg">
+                                        <path fill="currentColor"
+                                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+                                    </svg>
+                                </div>
+                                <div class="dl-info">
+                                    <span class="dl-label">Instagram</span>
+                                    <span class="dl-value">@arzz_krz</span>
+                                </div>
+                                <div class="dl-action-arrow">
+                                    <svg viewBox="0 0 24 24">
+                                        <path fill="currentColor"
+                                            d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
+                                    </svg>
+                                </div>
+                            </a>
+
+                            <!-- WhatsApp Direct Link -->
+                            <!-- ========================================================================= -->
+                            <!-- KONFIGURASI WHATSAPP: Ganti nomor di tautan href jika ingin mengubah nomor-->
+                            <!-- Format internasional tanpa tanda +, contoh: 6281211739840 (081211739840) -->
+                            <!-- Ubah nilai di bawah ini jika ingin mengganti nomor HP -->
+                            <!-- ========================================================================= -->
+                            <a href="https://wa.me/6281211739840" target="_blank" rel="noopener noreferrer"
+                                class="direct-link-card whatsapp" title="Chat langsung via WhatsApp">
+                                <div class="dl-icon-wrap">
+                                    <svg viewBox="0 0 24 24" class="dl-svg">
+                                        <path fill="currentColor"
+                                            d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.41a8.17 8.17 0 0 1 2.4 5.83c0 4.54-3.7 8.24-8.24 8.24-1.45 0-2.87-.38-4.12-1.12l-.3-.18-3.12.82.83-3.04-.19-.31a8.19 8.19 0 0 1-1.25-4.44c0-4.54 3.7-8.24 8.24-8.24m-3.53 3.65c-.19 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.71 2-1.4.25-.69.25-1.28.17-1.4-.07-.12-.27-.2-.57-.35-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.79-1.67-2.09-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01z" />
+                                    </svg>
+                                </div>
+                                <div class="dl-info">
+                                    <span class="dl-label">WhatsApp</span>
+                                    <span class="dl-value">+62 812-1173-9840</span>
+                                </div>
+                                <div class="dl-action-arrow">
+                                    <svg viewBox="0 0 24 24">
+                                        <path fill="currentColor"
+                                            d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
+                                    </svg>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Integrated Direct Message Form -->
+                        <div class="contact-form-section">
+                            <div class="form-section-title">
+                                <svg viewBox="0 0 24 24" class="title-svg">
+                                    <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                                </svg>
+                                <span>Kirim Pesan Cepat</span>
+                            </div>
+                            <form id="contactForm" class="contact-form" onsubmit="return false;">
+                                <div class="form-row-dual">
+                                    <div class="form-field">
+                                        <label for="contactName" class="form-label">Nama Lengkap</label>
+                                        <input type="text" id="contactName" class="form-input"
+                                            placeholder="Masukkan nama Anda" required autocomplete="name">
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="contactEmail" class="form-label">Alamat Email</label>
+                                        <input type="email" id="contactEmail" class="form-input"
+                                            placeholder="email@contoh.com" required autocomplete="email">
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="contactMessage" class="form-label">Isi Pesan</label>
+                                    <textarea id="contactMessage" class="form-textarea" rows="4"
+                                        placeholder="Tuliskan pesan atau keperluan Anda di sini..." required></textarea>
+                                </div>
+
+                                <!-- Action Delivery Options (Pure SVG Icons, No Emoji) -->
+                                <div class="contact-form-actions">
+                                    <button type="button" class="btn-delivery btn-gmail" id="btnSendGmail">
+                                        <svg viewBox="0 0 24 24" class="btn-svg">
+                                            <path fill="currentColor"
+                                                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                                        </svg>
+                                        <span>Kirim via Gmail</span>
+                                    </button>
+                                    <button type="button" class="btn-delivery btn-whatsapp" id="btnSendWA">
+                                        <svg viewBox="0 0 24 24" class="btn-svg">
+                                            <path fill="currentColor"
+                                                d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.41a8.17 8.17 0 0 1 2.4 5.83c0 4.54-3.7 8.24-8.24 8.24-1.45 0-2.87-.38-4.12-1.12l-.3-.18-3.12.82.83-3.04-.19-.31a8.19 8.19 0 0 1-1.25-4.44c0-4.54 3.7-8.24 8.24-8.24m-3.53 3.65c-.19 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.71 2-1.4.25-.69.25-1.28.17-1.4-.07-.12-.27-.2-.57-.35-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.79-1.67-2.09-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01z" />
+                                        </svg>
+                                        <span>Kirim via WhatsApp</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================== -->
+            <!-- WINDOW 7: Settings.sys (Control Center)        -->
+            <!-- ============================================== -->
+            <section class="window" id="win-settings" data-appid="settings"
+                style="width: 520px; height: 420px; top: 120px; left: 300px;">
+                <header class="window-header">
+                    <div class="window-title">
+                        <svg class="win-title-icon" viewBox="0 0 24 24">
+                            <path fill="#94a3b8"
+                                d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+                        </svg>
+                        <span>Settings.sys — System Preferences</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="win-btn win-min" title="Minimize" aria-label="Minimize">
+                            <svg viewBox="0 0 12 12">
+                                <line x1="2" y1="6" x2="10" y2="6" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                        <button class="win-btn win-max" title="Maximize" aria-label="Maximize">
+                            <svg viewBox="0 0 12 12">
+                                <rect x="2" y="2" width="8" height="8" stroke="currentColor" stroke-width="1.6"
+                                    fill="none" rx="1.5" />
+                            </svg>
+                        </button>
+                        <button class="win-btn win-close" title="Close" aria-label="Close">
+                            <svg viewBox="0 0 12 12">
+                                <line x1="2" y1="2" x2="10" y2="10" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                                <line x1="10" y1="2" x2="2" y2="10" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </header>
+                <div class="window-body custom-scroll" style="padding: 20px;">
+                    <h3 class="settings-section-title">Ubah Latar Belakang / Wallpaper</h3>
+                    <p class="settings-section-desc">Pilih wallpaper bawaan atau tempel tautan gambar kustom untuk
+                        mempersonalisasi desktop Anda.</p>
+
+                    <div class="wallpaper-grid" id="wallpaperGrid">
+                        <button type="button" class="wallpaper-card" data-wallpaper="wallpaper/w1.png"
+                            title="Wallpaper 1">
+                            <img src="wallpaper/w1.png" alt="Wallpaper 1" loading="lazy">
+                            <span class="wallpaper-label">Cyber Abstract</span>
+                            <span class="wallpaper-check" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                            </span>
+                        </button>
+                        <button type="button" class="wallpaper-card" data-wallpaper="wallpaper/w2miku.png"
+                            title="Wallpaper 2">
+                            <img src="wallpaper/w2miku.png" alt="Wallpaper 2" loading="lazy">
+                            <span class="wallpaper-label">Miku Neon</span>
+                            <span class="wallpaper-check" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                            </span>
+                        </button>
+                        <button type="button" class="wallpaper-card" data-wallpaper="wallpaper/w3jeskoattcak.jpeg"
+                            title="Wallpaper 3">
+                            <img src="wallpaper/w3jeskoattcak.jpeg" alt="Wallpaper 3" loading="lazy">
+                            <span class="wallpaper-label">Jesko Attack</span>
+                            <span class="wallpaper-check" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                            </span>
+                        </button>
+                        <button type="button" class="wallpaper-card" data-wallpaper="wallpaper/w11.png"
+                            title="Wallpaper 4">
+                            <img src="wallpaper/w11.png" alt="Wallpaper 4" loading="lazy">
+                            <span class="wallpaper-label">Red Jesko Attack</span>
+                            <span class="wallpaper-check" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+
+                    <div class="wallpaper-custom-group">
+                        <label for="customWallpaperUrl" class="wallpaper-custom-label">URL Wallpaper Kustom</label>
+                        <div class="wallpaper-custom-row">
+                            <input type="url" id="customWallpaperUrl" class="wallpaper-url-input"
+                                placeholder="https://... gambar">
+                            <button type="button" id="btnApplyWallpaperUrl"
+                                class="wallpaper-apply-btn">Terapkan</button>
+                        </div>
+                    </div>
+
+                    <h3 style="margin: 22px 0 10px; font-size: 16px;">Tentang Zyutta OS</h3>
+                    <p style="font-size: 13px; color: var(--text-dim); line-height: 1.6;">
+                        Zyutta OS Web Desktop Portfolio murni dibangun dengan HTML5, CSS3 Glassmorphism, dan Vanilla
+                        JavaScript tanpa dependensi pustaka berat. Dilengkapi HTML5 2D Canvas Engine dan tema Cyber
+                        Dark.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Context Menu (Right Click on Desktop) -->
+        <div class="context-menu" id="desktopContextMenu">
+            <div class="context-item" data-action="open-about">
+                <svg viewBox="0 0 24 24" class="ctx-svg">
+                    <path fill="currentColor"
+                        d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4z" />
+                </svg>
+                <span>Buka Profil (About.me)</span>
+            </div>
+            <div class="context-item" data-action="open-projects">
+                <svg viewBox="0 0 24 24" class="ctx-svg">
+                    <path fill="currentColor"
+                        d="M10 4H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z" />
+                </svg>
+                <span>Buka Portofolio (Projects.dir)</span>
+            </div>
+            <div class="context-item" data-action="open-terminal">
+                <svg viewBox="0 0 24 24" class="ctx-svg">
+                    <path fill="currentColor"
+                        d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H4V8h16v10z" />
+                </svg>
+                <span>Buka Terminal.sh</span>
+            </div>
+            <div class="context-item" data-action="open-contact">
+                <svg viewBox="0 0 24 24" class="ctx-svg">
+                    <path fill="currentColor"
+                        d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                </svg>
+                <span>Hubungi Saya (Contact.exe)</span>
+            </div>
+            <div class="context-item" data-action="open-game">
+                <svg viewBox="0 0 24 24" class="ctx-svg">
+                    <path fill="currentColor"
+                        d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2m-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+                </svg>
+                <span>Mainkan GeoDash.game</span>
+            </div>
+            <div class="context-divider"></div>
+            <div class="context-item" data-action="toggle-fullscreen">
+                <svg viewBox="0 0 24 24" class="ctx-svg">
+                    <path fill="currentColor"
+                        d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" />
+                </svg>
+                <span>Toggle Fullscreen Mode</span>
+            </div>
+            <div class="context-item" data-action="open-settings">
+                <svg viewBox="0 0 24 24" class="ctx-svg">
+                    <path fill="currentColor"
+                        d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+                </svg>
+                <span>Ubah Wallpaper Desktop</span>
+            </div>
+        </div>
+
+        <!-- Start Menu Popover -->
+        <div class="start-menu" id="startMenu">
+            <div class="start-header">
+                <div class="start-user-avatar">
+                    <img src="saya.jpeg" alt="Arvarizzy Chandrawinata">
+                </div>
+                <div class="start-user-info">
+                    <div class="user-name">Arvarizzy Chandrawinata</div>
+                    <div class="user-status">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg>
+                        <span>Available for Hire</span>
+                    </div>
+                </div>
+            </div>
+            <div class="start-search-box">
+                <input type="text" id="startSearchInput" placeholder="Cari aplikasi atau file...">
+            </div>
+            <div class="start-app-list" id="startAppList">
+                <div class="start-app-item" data-appid="about">
+                    <span class="start-app-icon">
+                        <svg viewBox="0 0 24 24" class="start-svg">
+                            <path fill="#00f2fe"
+                                d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4z" />
+                        </svg>
+                    </span>
+                    <div>
+                        <div class="start-app-title">About.me</div>
+                        <div class="start-app-sub">Profil pengembang & keahlian</div>
+                    </div>
+                </div>
+                <div class="start-app-item" data-appid="projects">
+                    <span class="start-app-icon">
+                        <svg viewBox="0 0 24 24" class="start-svg">
+                            <path fill="#f59e0b"
+                                d="M10 4H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z" />
+                        </svg>
+                    </span>
+                    <div>
+                        <div class="start-app-title">Projects.dir</div>
+                        <div class="start-app-sub">Daftar portofolio & live demo</div>
+                    </div>
+                </div>
+                <div class="start-app-item" data-appid="terminal">
+                    <span class="start-app-icon">
+                        <svg viewBox="0 0 24 24" class="start-svg">
+                            <path fill="#10b981"
+                                d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H4V8h16v10z" />
+                        </svg>
+                    </span>
+                    <div>
+                        <div class="start-app-title">Terminal.sh</div>
+                        <div class="start-app-sub">Konsol CLI interaktif</div>
+                    </div>
+                </div>
+                <div class="start-app-item" data-appid="contact">
+                    <span class="start-app-icon">
+                        <svg viewBox="0 0 24 24" class="start-svg">
+                            <path fill="#38bdf8"
+                                d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                        </svg>
+                    </span>
+                    <div>
+                        <div class="start-app-title">Contact.exe</div>
+                        <div class="start-app-sub">Kirim email, WhatsApp & IG</div>
+                    </div>
+                </div>
+                <div class="start-app-item" data-appid="game">
+                    <span class="start-app-icon">
+                        <svg viewBox="0 0 24 24" class="start-svg">
+                            <path fill="#06b6d4"
+                                d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2m-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+                        </svg>
+                    </span>
+                    <div>
+                        <div class="start-app-title">GeoDash.game</div>
+                        <div class="start-app-sub">Geometry Dash canvas arcade</div>
+                    </div>
+                </div>
+                <div class="start-app-item" data-appid="settings">
+                    <span class="start-app-icon">
+                        <svg viewBox="0 0 24 24" class="start-svg">
+                            <path fill="#94a3b8"
+                                d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+                        </svg>
+                    </span>
+                    <div>
+                        <div class="start-app-title">Settings.sys</div>
+                        <div class="start-app-sub">Pengaturan wallpaper &amp; visual OS</div>
+                    </div>
+                </div>
+            </div>
+            <div class="start-footer">
+                <button class="start-btn-action shutdown-btn" id="btnShutdownOS" title="Matikan Zyutta OS">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
+                        <line x1="12" y1="2" x2="12" y2="12" />
+                    </svg>
+                    <span>Shutdown</span>
+                </button>
+                <button class="start-btn-action" id="btnRestartOS" title="Restart Zyutta OS">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 4 23 10 17 10" />
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                    </svg>
+                    <span>Restart</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Live Demo Modal Preview -->
+        <div class="demo-modal" id="demoModal">
+            <div class="demo-modal-dialog">
+                <div class="demo-modal-header">
+                    <span class="demo-modal-title" id="demoModalTitle">Live Project Preview</span>
+                    <button class="demo-modal-close" id="btnDemoModalClose">&times;</button>
+                </div>
+                <div class="demo-modal-body" id="demoModalBody">
+                    <!-- Dynamic demo content -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Toast Container -->
+        <div class="toast-container" id="toastContainer"></div>
+
+        <!-- ============================================== -->
+        <!-- TASKBAR / DOCK (Bottom)                        -->
+        <!-- ============================================== -->
+        <footer class="taskbar" id="taskbar" aria-label="System Taskbar">
+            <!-- Start Button (Windows 11 style adapted for Zyutta OS) -->
+            <button class="start-button" id="startBtn" title="Zyutta OS Start Menu" aria-label="Start Menu" aria-haspopup="true">
+                <svg viewBox="0 0 24 24" class="start-logo" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="zyutta-start-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00f2fe" />
+                            <stop offset="100%" stop-color="#38bdf8" />
+                        </linearGradient>
+                    </defs>
+                    <rect x="3" y="3" width="8" height="8" rx="1.8" fill="url(#zyutta-start-grad)" />
+                    <rect x="13" y="3" width="8" height="8" rx="1.8" fill="url(#zyutta-start-grad)" opacity="0.88" />
+                    <rect x="3" y="13" width="8" height="8" rx="1.8" fill="url(#zyutta-start-grad)" opacity="0.88" />
+                    <rect x="13" y="13" width="8" height="8" rx="1.8" fill="url(#zyutta-start-grad)" />
+                </svg>
+            </button>
+
+            <!-- Active Window Tabs (Center) -->
+            <nav class="taskbar-tabs" id="taskbarTabs" aria-label="Open Windows">
+                <!-- Rendered dynamically as windows open -->
+            </nav>
+
+            <!-- System Tray (Right Side) -->
+            <div class="system-tray">
+                <!-- Volume / Audio Indicator -->
+                <div class="tray-item volume-tray" id="trayVolume" title="Volume Control" tabindex="0" role="button" aria-label="Volume Control">
+                    <svg viewBox="0 0 24 24" class="tray-icon" id="trayVolIcon">
+                        <path fill="currentColor"
+                            d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+                    </svg>
+                </div>
+
+                <!-- Wi-Fi Status -->
+                <div class="tray-item" id="trayWifi" title="Wi-Fi: WiFi Rumah" tabindex="0" role="button" aria-label="Wi-Fi Status">
+                    <svg viewBox="0 0 24 24" class="tray-icon" id="trayWifiIcon">
+                        <path fill="currentColor"
+                            d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0 0 12 4zm0 4c3.08 0 5.89 1.15 8.04 3.04L12 19.08 3.96 11.04C6.11 9.15 8.92 8 12 8z" />
+                    </svg>
+                </div>
+
+                <!-- Battery Status (Real-Time Proportional Bar + Charging Bolt) -->
+                <div class="tray-item" id="trayBattery" title="Baterai: 100%" tabindex="0" role="button" aria-label="Battery Status">
+                    <div class="battery-icon-wrap">
+                        <svg viewBox="0 0 28 16" class="battery-svg" aria-hidden="true">
+                            <rect x="1" y="2" width="22" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                            <rect x="3" y="4" width="18" height="8" rx="1" class="battery-fill" id="batteryFillBar" />
+                            <rect x="24" y="5.5" width="2.5" height="5" rx="1" fill="currentColor" />
+                        </svg>
+                        <svg viewBox="0 0 24 24" class="battery-bolt" id="batteryBoltIcon" aria-hidden="true">
+                            <path fill="currentColor" d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+                        </svg>
+                    </div>
+                    <span class="battery-pct" id="batteryPct">100%</span>
+                </div>
+
+                <!-- Real-Time Clock & Date -->
+                <div class="tray-clock" id="trayClock" title="Klik untuk kalender" tabindex="0">
+                    <div class="clock-time" id="clockTime">13:50</div>
+                    <div class="clock-date" id="clockDate">12/11/2026</div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Volume Control Popover -->
+        <div class="tray-popover volume-popover" id="volumePopover">
+            <div class="tray-popover-header">
+                <span class="tray-popover-title">Volume Control</span>
+                <span class="tray-popover-badge" id="volPopoverPct">100%</span>
+            </div>
+            <div class="volume-slider-row">
+                <button type="button" class="vol-mute-btn" id="btnMuteToggle" title="Mute / Unmute" aria-label="Mute or Unmute">
+                    <svg viewBox="0 0 24 24" width="16" height="16" id="volPopoverIcon">
+                        <path fill="currentColor"
+                            d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+                    </svg>
+                </button>
+                <input type="range" id="systemVolumeSlider" class="system-vol-slider" min="0" max="100" value="100" aria-label="System Volume">
+            </div>
+        </div>
+
+        <!-- Wi-Fi Status Popover (Read-Only + Real-Time Ping) -->
+        <div class="tray-popover wifi-popover" id="wifiPopover">
+            <div class="tray-popover-header">
+                <span class="tray-popover-title">Status Jaringan</span>
+                <span class="wifi-status-pill" id="wifiStatusPill">Connected</span>
+            </div>
+            <div class="wifi-network-card">
+                <div class="wifi-network-main">
+                    <svg viewBox="0 0 24 24" width="18" height="18" class="wifi-card-icon">
+                        <path fill="currentColor"
+                            d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0 0 12 4zm0 4c3.08 0 5.89 1.15 8.04 3.04L12 19.08 3.96 11.04C6.11 9.15 8.92 8 12 8z" />
+                    </svg>
+                    <div class="wifi-name-wrap">
+                        <span class="wifi-name-text" id="wifiNameDisplay">Zyutta Net • Connected</span>
+                        <span class="wifi-sub-text" id="wifiDetailsText">Online • Mengukur ping...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shutdown Overlay -->
+        <div id="shutdownScreen" class="shutdown-screen" style="display: none;" role="status" aria-live="polite">
+            <div class="shutdown-content" id="shutdownContent">
+                <div class="shutdown-spinner"></div>
+                <p class="shutdown-text">Shutting down Zyutta OS...</p>
+            </div>
+        </div>
+
+        <!-- Mini Calendar Tray Popover -->
+        <div class="calendar-popover" id="calendarPopover">
+            <div class="cal-header">
+                <span class="cal-title" id="calCurrentMonth">November 2026</span>
+            </div>
+            <div class="cal-weekdays">
+                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+            </div>
+            <div class="cal-days" id="calDaysGrid">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
